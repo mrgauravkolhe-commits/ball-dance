@@ -1,28 +1,47 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bouncing Ball Pop</title>
+  <title>Interactive Physics Ball</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* Custom keyframes for the bounce animation */
-    @keyframes bounce-and-pop {
-      0%,
-      100% {
-        transform: translateY(0) scale(1);
-        animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    body {
+      cursor: grab;
+    }
+    body:active {
+      cursor: grabbing;
+    }
+
+    /* Keyframes for the dynamic background gradient */
+    @keyframes background-pan {
+      0% {
+        background-position: 0% 50%;
       }
       50% {
-        transform: translateY(200px) scale(1.1, 0.9); /* Squish effect on impact */
-        animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
       }
     }
 
-    /* Animation utility class */
-    .animate-bounce-and-pop {
-      animation: bounce-and-pop 1s ease-in-out;
+    /* Keyframes for the confetti particles */
+    @keyframes confetti-fall {
+      0% {
+        transform: translateY(0) rotateZ(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotateZ(720deg);
+        opacity: 0;
+      }
+    }
+
+    .animate-background-pan {
+      background: linear-gradient(270deg, #0f2027, #203a43, #2c5364, #1a2a3a);
+      background-size: 400% 400%;
+      animation: background-pan 15s ease-in-out infinite;
     }
   </style>
 <script type="importmap">
@@ -35,8 +54,13 @@
 }
 </script>
 </head>
-<body class="bg-gray-900">
+<body class="bg-gray-900 overflow-hidden">
   <div id="root"></div>
+  
+  <!-- Audio elements for sound effects -->
+  <audio id="audio-bounce" src="https://cdn.glitch.global/e97c8f85-2dfb-4fab-8332-60b6c59801d4/bounce.mp3?v=1717180149020" preload="auto"></audio>
+  <audio id="audio-pop" src="https://cdn.glitch.global/e97c8f85-2dfb-4fab-8332-60b6c59801d4/pop.mp3?v=1717180152011" preload="auto"></audio>
+
   <script type="module" src="/index.tsx"></script>
 </body>
 </html>
