@@ -1,0 +1,5 @@
+{
+  "name": "Bouncing Ball Pop",
+  "description": "A visually engaging React application featuring a 3D ball that performs a bounce animation, 'pops,' and displays a 'Hello' message. The app showcases modern UI techniques using Tailwind CSS for styling and animations.",
+  "requestFramePermissions": []
+}
